@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faculdade de Motricidade Humana</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 6 (gratuito) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ========== CABEÇALHO ========== -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="#">
+                    <img src="https://via.placeholder.com/50x50?text=FMH" alt="FMH" class="logo-img" />
+                    <span class="logo-text">Faculdade de <strong>Motricidade Humana</strong></span>
+                </a>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="active">Início</a></li>
+                    <li><a href="#noticias">Notícias</a></li>
+                    <li><a href="#eventos">Eventos</a></li>
+                    <li><a href="#loja">Loja</a></li>
+                    <li><a href="#contactos">Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== SLIDER ========== -->
+    <section class="slider" id="inicio">
+        <div class="slider-container">
+            <div class="slide active">
+                <img src="https://via.placeholder.com/1200x500/1a3a5c/ffffff?text=FMH+2026" alt="Slide 1" />
+                <div class="slide-content">
+                    <h2>Bem-vindo à FMH</h2>
+                    <p>Excelência em Motricidade Humana desde 1975</p>
+                    <a href="#noticias" class="btn">Saiba mais</a>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://via.placeholder.com/1200x500/2a4a6c/ffffff?text=Welcome+Day+2026" alt="Slide 2" />
+                <div class="slide-content">
+                    <h2>Welcome Day 2026</h2>
+                    <p>19 de setembro – a tua experiência na ULisboa começa aqui</p>
+                    <a href="#eventos" class="btn">Ver evento</a>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://via.placeholder.com/1200x500/3a5a7c/ffffff?text=Investigação" alt="Slide 3" />
+                <div class="slide-content">
+                    <h2>Investigação de ponta</h2>
+                    <p>Projetos nacionais e internacionais com impacto global</p>
+                    <a href="#noticias" class="btn">Descobrir</a>
+                </div>
+            </div>
+        </div>
+        <button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
+        <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- ========== NOTÍCIAS ========== -->
+    <section class="section noticias" id="noticias">
+        <div class="container">
+            <div class="section-header">
+                <h2>Últimas Notícias</h2>
+                <a href="#" class="link-all">Ver todas <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="cards-grid">
+                <article class="card">
+                    <img src="https://via.placeholder.com/400x200/1a3a5c/ffffff?text=Doutoramento" alt="Notícia 1" class="card-img" />
+                    <div class="card-body">
+                        <span class="card-date">21–23 jun 2026</span>
+                        <h3>FMH representada em Taipei</h3>
+                        <p>22 estudantes de doutoramento e 6 mentores de 19 países marcaram presença na segunda edição do evento, com a participação especial do Prof. Dr. João Martins.[reference:0]</p>
+                        <a href="#" class="card-link">Ler mais →</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://via.placeholder.com/400x200/2a4a6c/ffffff?text=Candidaturas" alt="Notícia 2" class="card-img" />
+                    <div class="card-body">
+                        <span class="card-date">Jun 2026</span>
+                        <h3>Universidade de Lisboa com candidaturas abertas</h3>
+                        <p>Programas internacionais para estudantes de doutoramento e pós-graduação. Inscreve-te até 15 de julho.[reference:1]</p>
+                        <a href="#" class="card-link">Ler mais →</a>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://via.placeholder.com/400x200/3a5a7c/ffffff?text=Pré-requisitos" alt="Notícia 3" class="card-img" />
+                    <div class="card-body">
+                        <span class="card-date">Jul 2026</span>
+                        <h3>Pré-requisitos Grupo I</h3>
+                        <p>Aptidão Funcional, Física e Artística – conhece os critérios e prepara-te para as provas de ingresso.[reference:2]</p>
+                        <a href="#" class="card-link">Ler mais →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EVENTOS ========== -->
+    <section class="section eventos" id="eventos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Próximos Eventos</h2>
+                <a href="#" class="link-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="cards-grid">
+                <div class="card event-card">
+                    <div class="event-date">
+                        <span class="day">19</span>
+                        <span class="month">SET</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Welcome Day 2026</h3>
+                        <p><i class="fas fa-map-pin"></i> Campus da FMH, Lisboa</p>
+                        <p>O início da tua experiência na Universidade de Lisboa está prestes a começar! Reserva já na tua agenda.[reference:3]</p>
+                        <a href="#" class="card-link">Saber mais →</a>
+                    </div>
+                </div>
+                <div class="card event-card">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span class="month">OUT</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Jornadas Científicas da FMH</h3>
+                        <p><i class="fas fa-map-pin"></i> Auditório Principal</p>
+                        <p>Apresentação de projetos de investigação e palestras com convidados nacionais e internacionais.</p>
+                        <a href="#" class="card-link">Saber mais →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LOJA ========== -->
+    <section class="section loja" id="loja">
+        <div class="container">
+            <div class="section-header">
+                <h2>Loja FMH</h2>
+                <a href="#" class="link-all">Ver catálogo <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="loja-content">
+                <div class="loja-text">
+                    <p>Na loja FMH temos em exposição e venda os livros publicados pelas <strong>Edições FMH</strong>.</p>
+                    <p>Uma coleção de manuais pedagógicos e livros científicos relacionados com a Motricidade Humana, única no nosso país.[reference:4]</p>
+                    <a href="#" class="btn">Explorar catálogo</a>
+                </div>
+                <div class="loja-image">
+                    <img src="https://via.placeholder.com/400x250/1a3a5c/ffffff?text=Livros+FMH" alt="Livros FMH" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACTOS ========== -->
+    <section class="section contactos" id="contactos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contactos</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Faculdade de Motricidade Humana</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Estrada da Costa, 1495-751 Cruz Quebrada – Portugal</p>
+                    <p><i class="fas fa-phone"></i> +351 214 149 100</p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:geral@fmh.ulisboa.pt">geral@fmh.ulisboa.pt</a></p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <h3>Envie-nos uma mensagem</h3>
+                    <input type="text" placeholder="Nome" required />
+                    <input type="email" placeholder="E-mail" required />
+                    <textarea rows="4" placeholder="Mensagem" required></textarea>
+                    <button type="submit" class="btn">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RODAPÉ ========== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Faculdade de Motricidade Humana – Universidade de Lisboa</p>
+            <ul class="footer-links">
+                <li><a href="#">Política de Privacidade</a></li>
+                <li><a href="#">Acessibilidade</a></li>
+                <li><a href="#">Mapa do Site</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script src="js/script.js"></script>
+</body>
+</html>
