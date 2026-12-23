@@ -1,35 +1,31 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Faculdade de Medicina Dentária · ULisboa</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <!-- CSS -->
+    <title>Faculdade de Medicina Dentária (demonstração)</title>
+    <meta name="description" content="Projeto de demonstração, não oficial, de um site para a Faculdade de Medicina Dentária da Universidade de Lisboa." />
+    <!-- Demonstração: não deve aparecer nos motores de busca -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0d5257" />
+    <link rel="icon" href="img/dente.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+    <p class="aviso-demo">Site de demonstração. Não é o site oficial da faculdade.</p>
 
     <!-- ========== CABEÇALHO ========== -->
     <header class="header">
         <div class="container header-inner">
-            <div class="logo">
-                <a href="#">
-                    <img src="https://via.placeholder.com/50x50/1a3a5c/ffffff?text=FMD" alt="FMD" class="logo-img" />
-                    <span class="logo-text">Faculdade de <strong>Medicina Dentária</strong></span>
-                </a>
-            </div>
-            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <nav class="nav" id="mainNav">
+            <a class="logo" href="#inicio">
+                <img src="img/dente.svg" alt="" width="36" height="36" />
+                <span>Faculdade de Medicina&nbsp;Dentária</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+            <nav class="nav" id="mainNav" aria-label="Principal">
                 <ul class="nav-list">
-                    <li><a href="#inicio" class="active">Início</a></li>
                     <li><a href="#noticias">Notícias</a></li>
                     <li><a href="#eventos">Eventos</a></li>
                     <li><a href="#clinica">Clínica</a></li>
@@ -40,211 +36,179 @@
         </div>
     </header>
 
-    <!-- ========== SLIDER ========== -->
-    <section class="slider" id="inicio">
-        <div class="slider-container">
-            <div class="slide active">
-                <img src="https://via.placeholder.com/1200x500/0a2a4a/ffffff?text=FMD+2026" alt="Slide 1" />
-                <div class="slide-content">
-                    <h2>Excelência em Medicina Dentária</h2>
-                    <p>Formação, investigação e clínica de referência desde 1989</p>
-                    <a href="#clinica" class="btn">Conhecer a clínica</a>
+    <main id="conteudo">
+        <!-- ========== INÍCIO ========== -->
+        <section class="hero" id="inicio">
+            <div class="container hero-inner">
+                <div class="hero-texto">
+                    <h1>Excelência em Medicina Dentária</h1>
+                    <p>Formação, investigação e clínica de referência desde 1989.</p>
+                    <a href="#clinica" class="btn btn-gesso">Conhecer a clínica</a>
                 </div>
-            </div>
-            <div class="slide">
-                <img src="https://via.placeholder.com/1200x500/1a3a5a/ffffff?text=Novos+Cursos" alt="Slide 2" />
-                <div class="slide-content">
-                    <h2>Novos Cursos de Pós‑Graduação</h2>
-                    <p>Especialização em Implantologia e Ortodontia – inscrições abertas</p>
-                    <a href="#eventos" class="btn">Saber mais</a>
-                </div>
-            </div>
-            <div class="slide">
-                <img src="https://via.placeholder.com/1200x500/2a4a6a/ffffff?text=Investigação" alt="Slide 3" />
-                <div class="slide-content">
-                    <h2>Investigação com Impacto</h2>
-                    <p>Projetos inovadores em biomateriais e saúde oral</p>
-                    <a href="#investigacao" class="btn">Explorar</a>
-                </div>
-            </div>
-        </div>
-        <button class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-left"></i></button>
-        <button class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-right"></i></button>
-        <div class="slider-dots" id="sliderDots"></div>
-    </section>
 
-    <!-- ========== NOTÍCIAS ========== -->
-    <section class="section noticias" id="noticias">
-        <div class="container">
-            <div class="section-header">
-                <h2>Últimas Notícias</h2>
-                <a href="#" class="link-all">Ver todas <i class="fas fa-arrow-right"></i></a>
+                <!-- Os 32 dentes são desenhados em js/odontograma.js -->
+                <div class="odontograma">
+                    <svg id="arcada" viewBox="0 0 480 500" role="group" aria-label="Mapa dos 32 dentes. Use as setas para percorrer."></svg>
+                    <div class="dente-info" aria-live="polite">
+                        <span class="dente-numero" id="denteNumero"></span>
+                        <span class="dente-nome" id="denteNome">Dentição permanente</span>
+                        <span class="dente-idade" id="denteIdade"></span>
+                    </div>
+                </div>
             </div>
-            <div class="cards-grid">
-                <article class="card">
-                    <img src="https://via.placeholder.com/400x200/0a2a4a/ffffff?text=Congresso" alt="Notícia 1" class="card-img" />
-                    <div class="card-body">
-                        <span class="card-date">25–27 jun 2026</span>
+        </section>
+
+        <!-- ========== DESTAQUE ========== -->
+        <section class="destaque" aria-labelledby="destaque-titulo">
+            <div class="container destaque-inner">
+                <div>
+                    <h2 id="destaque-titulo">Novos cursos de pós-graduação</h2>
+                    <p>Especialização em Implantologia e Ortodontia. Inscrições abertas.</p>
+                </div>
+                <a href="#contactos" class="btn" data-assunto="Pós-graduações">Pedir informação sobre os cursos</a>
+            </div>
+        </section>
+
+        <!-- ========== NOTÍCIAS ========== -->
+        <section class="section" id="noticias">
+            <div class="container">
+                <h2>Últimas notícias</h2>
+                <div class="noticias">
+                    <article class="noticia noticia-principal">
+                        <p class="data">25 a 27 de junho de 2026</p>
                         <h3>FMD no Congresso Internacional de Odontologia</h3>
                         <p>Docentes e investigadores apresentam 12 comunicações orais e 5 posters em Madrid.</p>
-                        <a href="#" class="card-link">Ler mais →</a>
-                    </div>
-                </article>
-                <article class="card">
-                    <img src="https://via.placeholder.com/400x200/1a3a5a/ffffff?text=Candidaturas" alt="Notícia 2" class="card-img" />
-                    <div class="card-body">
-                        <span class="card-date">Jul 2026</span>
+                    </article>
+                    <article class="noticia">
+                        <p class="data">Julho de 2026</p>
                         <h3>Candidaturas para o Mestrado Integrado</h3>
-                        <p>Estão abertas as candidaturas para o ano letivo 2026/27 – 60 vagas.</p>
-                        <a href="#" class="card-link">Ler mais →</a>
-                    </div>
-                </article>
-                <article class="card">
-                    <img src="https://via.placeholder.com/400x200/2a4a5a/ffffff?text=Protocolo" alt="Notícia 3" class="card-img" />
-                    <div class="card-body">
-                        <span class="card-date">Ago 2026</span>
+                        <p>Candidaturas para o ano letivo 2026/27, com 60 vagas.</p>
+                    </article>
+                    <article class="noticia">
+                        <p class="data">Agosto de 2026</p>
                         <h3>Novo protocolo com a Ordem dos Médicos Dentistas</h3>
                         <p>Parceria para estágios clínicos e formação contínua dos alunos.</p>
-                        <a href="#" class="card-link">Ler mais →</a>
-                    </div>
-                </article>
+                    </article>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ========== EVENTOS ========== -->
-    <section class="section eventos" id="eventos">
-        <div class="container">
-            <div class="section-header">
-                <h2>Próximos Eventos</h2>
-                <a href="#" class="link-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+        <!-- ========== EVENTOS ========== -->
+        <section class="section section-clara" id="eventos">
+            <div class="container">
+                <h2>Eventos</h2>
+                <ul class="eventos">
+                    <li class="evento">
+                        <time datetime="2026-09-15"><strong>15</strong> <span>setembro<br />2026</span></time>
+                        <div>
+                            <h3>Welcome Day 2026</h3>
+                            <p>Sessão de boas-vindas para os novos alunos do Mestrado Integrado.</p>
+                        </div>
+                        <p class="local">Campus FMD, Lisboa</p>
+                    </li>
+                    <li class="evento">
+                        <time datetime="2026-10-10"><strong>10</strong> <span>outubro<br />2026</span></time>
+                        <div>
+                            <h3>Jornadas Científicas da FMD</h3>
+                            <p>Palestras sobre inovação em biomateriais, cirurgia oral e saúde pública.</p>
+                        </div>
+                        <p class="local">Auditório Principal</p>
+                    </li>
+                </ul>
             </div>
-            <div class="cards-grid">
-                <div class="card event-card">
-                    <div class="event-date">
-                        <span class="day">15</span>
-                        <span class="month">SET</span>
-                    </div>
-                    <div class="card-body">
-                        <h3>Welcome Day 2026</h3>
-                        <p><i class="fas fa-map-pin"></i> Campus FMD, Lisboa</p>
-                        <p>Sessão de boas‑vindas para os novos alunos do Mestrado Integrado.</p>
-                        <a href="#" class="card-link">Saber mais →</a>
-                    </div>
-                </div>
-                <div class="card event-card">
-                    <div class="event-date">
-                        <span class="day">10</span>
-                        <span class="month">OUT</span>
-                    </div>
-                    <div class="card-body">
-                        <h3>Jornadas Científicas da FMD</h3>
-                        <p><i class="fas fa-map-pin"></i> Auditório Principal</p>
-                        <p>Palestras sobre inovação em biomateriais, cirurgia oral e saúde pública.</p>
-                        <a href="#" class="card-link">Saber mais →</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ========== CLÍNICA ========== -->
-    <section class="section clinica" id="clinica">
-        <div class="container">
-            <div class="section-header">
-                <h2>Clínica Universitária</h2>
-                <a href="#" class="link-all">Marcar consulta <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="clinica-content">
-                <div class="clinica-text">
-                    <p>A Clínica Universitária da FMD oferece atendimento odontológico de excelência, com preços acessíveis, realizado por alunos supervisionados por docentes especialistas.</p>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Consultas de Medicina Dentária Geral</li>
-                        <li><i class="fas fa-check-circle"></i> Especialidades: Ortodontia, Implantologia, Endodontia, Periodontologia</li>
-                        <li><i class="fas fa-check-circle"></i> Radiologia oral e exames complementares</li>
-                        <li><i class="fas fa-check-circle"></i> Urgências e tratamentos pediátricos</li>
-                    </ul>
-                    <a href="#" class="btn">Pedir informação</a>
+        <!-- ========== CLÍNICA ========== -->
+        <section class="section" id="clinica">
+            <div class="container clinica">
+                <div>
+                    <h2>Clínica Universitária</h2>
+                    <p class="intro">Cuidados de medicina dentária a preços acessíveis, prestados por alunos com a supervisão de docentes especialistas.</p>
+                    <a href="#contactos" class="btn" data-assunto="Clínica Universitária">Pedir informação sobre a clínica</a>
                 </div>
-                <div class="clinica-image">
-                    <img src="https://via.placeholder.com/400x250/0a2a4a/ffffff?text=Clínica+FMD" alt="Clínica FMD" />
-                </div>
+                <dl class="servicos">
+                    <div>
+                        <dt>Medicina dentária geral</dt>
+                        <dd>Consultas gerais e tratamentos pediátricos.</dd>
+                    </div>
+                    <div>
+                        <dt>Especialidades</dt>
+                        <dd>Ortodontia, Implantologia, Endodontia e Periodontologia.</dd>
+                    </div>
+                    <div>
+                        <dt>Diagnóstico</dt>
+                        <dd>Radiologia oral e exames complementares.</dd>
+                    </div>
+                    <div>
+                        <dt>Urgências</dt>
+                        <dd>Atendimento de situações urgentes.</dd>
+                    </div>
+                </dl>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ========== INVESTIGAÇÃO ========== -->
-    <section class="section investigacao" id="investigacao">
-        <div class="container">
-            <div class="section-header">
-                <h2>Investigação</h2>
-                <a href="#" class="link-all">Ver projetos <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="cards-grid">
-                <div class="card">
-                    <div class="card-body">
-                        <h3>Biomateriais Dentários</h3>
+        <!-- ========== INVESTIGAÇÃO ========== -->
+        <section class="section section-escura" id="investigacao">
+            <div class="container">
+                <h2>Investigação com impacto</h2>
+                <p class="intro">Projetos inovadores em biomateriais e saúde oral.</p>
+                <div class="areas">
+                    <article>
+                        <h3>Biomateriais dentários</h3>
                         <p>Desenvolvimento de novos compósitos e cerâmicas para restauração e implantes.</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <h3>Saúde Oral e Envelhecimento</h3>
+                    </article>
+                    <article>
+                        <h3>Saúde oral e envelhecimento</h3>
                         <p>Estudos sobre a relação entre doenças orais e condições sistémicas na população idosa.</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <h3>Odontologia Digital</h3>
-                        <p>Implantação de CAD/CAM, impressão 3D e inteligência artificial no diagnóstico.</p>
-                    </div>
+                    </article>
+                    <article>
+                        <h3>Medicina dentária digital</h3>
+                        <p>Aplicação de CAD/CAM, impressão 3D e inteligência artificial no diagnóstico.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ========== CONTACTOS ========== -->
-    <section class="section contactos" id="contactos">
-        <div class="container">
-            <div class="section-header">
-                <h2>Contactos</h2>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h3>Faculdade de Medicina Dentária</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Cidade Universitária, 1649-003 Lisboa – Portugal</p>
-                    <p><i class="fas fa-phone"></i> +351 217 922 200</p>
-                    <p><i class="fas fa-envelope"></i> <a href="mailto:secretaria@fmd.ulisboa.pt">secretaria@fmd.ulisboa.pt</a></p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
+        <!-- ========== CONTACTOS ========== -->
+        <section class="section" id="contactos">
+            <div class="container contactos">
+                <div>
+                    <h2>Contactos</h2>
+                    <address>
+                        <p>Cidade Universitária<br />1649-003 Lisboa, Portugal</p>
+                        <p><a href="tel:+351217922200">+351 217 922 200</a></p>
+                        <p><a href="mailto:secretaria@fmd.ulisboa.pt">secretaria@fmd.ulisboa.pt</a></p>
+                    </address>
                 </div>
-                <form class="contact-form">
-                    <h3>Envie‑nos uma mensagem</h3>
-                    <input type="text" placeholder="Nome" required />
-                    <input type="email" placeholder="E-mail" required />
-                    <textarea rows="4" placeholder="Mensagem" required></textarea>
-                    <button type="submit" class="btn">Enviar</button>
+                <form class="contact-form" id="contactForm">
+                    <h3>Envie-nos uma mensagem</h3>
+                    <label for="assunto">Assunto</label>
+                    <select id="assunto">
+                        <option>Informação geral</option>
+                        <option>Clínica Universitária</option>
+                        <option>Pós-graduações</option>
+                    </select>
+                    <label for="nome">Nome</label>
+                    <input id="nome" type="text" autocomplete="name" required />
+                    <label for="email">E-mail</label>
+                    <input id="email" type="email" autocomplete="email" required />
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" rows="4" required></textarea>
+                    <button type="submit" class="btn">Enviar mensagem</button>
+                    <p class="form-estado" id="formEstado" role="status"></p>
                 </form>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- ========== RODAPÉ ========== -->
     <footer class="footer">
-        <div class="container footer-inner">
-            <p>&copy; 2026 Faculdade de Medicina Dentária – Universidade de Lisboa</p>
-            <ul class="footer-links">
-                <li><a href="#">Política de Privacidade</a></li>
-                <li><a href="#">Acessibilidade</a></li>
-                <li><a href="#">Mapa do Site</a></li>
-            </ul>
+        <div class="container">
+            <p>Projeto de demonstração de Gonçalo Floro, sem ligação oficial à Faculdade de Medicina Dentária da Universidade de Lisboa.</p>
         </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script src="js/odontograma.js" defer></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>

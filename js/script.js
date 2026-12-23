@@ -2,76 +2,42 @@
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 
-menuToggle.addEventListener('click', () => {
-    mainNav.classList.toggle('open');
+function definirMenu(aberto) {
+    mainNav.classList.toggle('open', aberto);
+    menuToggle.setAttribute('aria-expanded', aberto);
+    menuToggle.textContent = aberto ? 'Fechar' : 'Menu';
+}
+menuToggle.addEventListener('click', () => definirMenu(!mainNav.classList.contains('open')));
+mainNav.addEventListener('click', e => { if (e.target.closest('a')) definirMenu(false); });
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+        definirMenu(false);
+        menuToggle.focus();
+    }
 });
 
-// Fechar menu ao clicar num link (mobile)
-document.querySelectorAll('.nav-list a').forEach(link => {
-    link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
+// ===== SECÇÃO ATIVA NO MENU =====
+const navLinks = [...document.querySelectorAll('.nav-list a')];
+const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(({ target, isIntersecting }) => {
+        const link = navLinks.find(l => l.hash === `#${target.id}`);
+        if (!link) return;
+        if (isIntersecting) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
     });
+}, { rootMargin: '-40% 0px -59% 0px' });
+document.querySelectorAll('section[id]').forEach(s => observador.observe(s));
+
+// ===== FORMULÁRIO =====
+// Os botões "Pedir informação" já deixam o assunto escolhido
+const assunto = document.getElementById('assunto');
+document.querySelectorAll('[data-assunto]').forEach(botao => {
+    botao.addEventListener('click', () => { assunto.value = botao.dataset.assunto; });
 });
 
-// ===== SLIDER =====
-const slides = document.querySelectorAll('.slide');
-const prevBtn = document.getElementById('prevSlide');
-const nextBtn = document.getElementById('nextSlide');
-const dotsContainer = document.getElementById('sliderDots');
-let currentSlide = 0;
-let interval;
-
-// Criar dots
-slides.forEach((_, index) => {
-    const dot = document.createElement('span');
-    dot.addEventListener('click', () => goToSlide(index));
-    dotsContainer.appendChild(dot);
-});
-const dots = dotsContainer.querySelectorAll('span');
-
-function goToSlide(index) {
-    if (index < 0) index = slides.length - 1;
-    if (index >= slides.length) index = 0;
-    currentSlide = index;
-    const offset = -index * 100;
-    document.querySelector('.slider-container').style.transform = `translateX(${offset}%)`;
-    dots.forEach((d, i) => d.classList.toggle('active', i === index));
-}
-
-function nextSlide() {
-    goToSlide(currentSlide + 1);
-}
-function prevSlide() {
-    goToSlide(currentSlide - 1);
-}
-
-nextBtn.addEventListener('click', () => { clearInterval(interval); nextSlide(); startAutoSlide(); });
-prevBtn.addEventListener('click', () => { clearInterval(interval); prevSlide(); startAutoSlide(); });
-
-function startAutoSlide() {
-    interval = setInterval(nextSlide, 5000);
-}
-startAutoSlide();
-
-// Inicializar
-goToSlide(0);
-
-// ===== SCROLL ACTIVE NAV =====
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-list a');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(section => {
-        const top = section.offsetTop - 120;
-        if (window.scrollY >= top) {
-            current = section.getAttribute('id');
-        }
-    });
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
+// Demonstração: nada é enviado nem guardado
+document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('formEstado').textContent =
+        'Este site é uma demonstração, por isso a mensagem não foi enviada.';
 });
